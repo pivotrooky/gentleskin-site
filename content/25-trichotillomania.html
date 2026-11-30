@@ -1,0 +1,82 @@
+title: Trichotillomania (hair pulling): what it is and what helps | Gentleskin
+description: Trichotillomania, or hair pulling disorder, is pulling out your own hair and finding it hard to stop. What it is, automatic and focused pulling, what helps, and when to see a doctor.
+path: guides/trichotillomania/
+ct: web_hair
+answer: Trichotillomania, or hair pulling disorder, is pulling out your own hair again and again, with hair loss, distress and repeated attempts to stop. It often starts around puberty and isn't a matter of willpower. The usual first treatment is habit reversal training, a kind of behavioral therapy.
+---
+<main class="narrow">
+<article>
+<h1>Trichotillomania: hair pulling that's hard to stop</h1>
+<p class="meta">Updated November 2026</p>
+
+<p>Trichotillomania, often shortened to trich, is also called hair pulling disorder. People most often pull from the scalp, eyebrows or eyelashes, but it can be anywhere hair grows, and the place can change over the years. Like <a href="../what-is-dermatillomania/">skin picking</a>, it's one of the <a href="../bfrbs/">BFRBs</a>.</p>
+
+<h2>When it has a name</h2>
+<p>The MSD Manual, summarizing the criteria psychiatrists use, lists three things: pulling hair out again and again until there's hair loss, repeated attempts to pull less or stop, and real distress or trouble in daily life because of it. A doctor also checks that another condition doesn't explain it better. The hair loss doesn't have to be obvious to others.</p>
+<p>About 1 to 2 in 100 people have it in a given year, according to the MSD Manual. Some sources put it higher, at up to 4 in 100. It usually starts around puberty.</p>
+
+<h2>Automatic and focused pulling</h2>
+<p>Some pulling happens almost without noticing: reading, watching TV, on the phone. Some is deliberate, with an urge or tension that builds and eases when a hair comes out. Many people do both. Afterwards, shame and embarrassment are common.</p>
+
+<h2>Does the hair grow back?</h2>
+<p>New hair often comes through as short stubble where hair was pulled. DermNet notes that pulling from the same place over and over can damage the follicles and leave scarring that doesn't reverse. A dermatologist can look at the area and rule out other causes of hair loss, like alopecia areata.</p>
+
+<h2>What helps</h2>
+<ul>
+<li><strong>Habit reversal training.</strong> This is the usual treatment. You keep a diary of when you pull, learn what sets it off, change the places and moments where it happens, and do something else with your hands when the urge comes.</li>
+<li><strong>Something for your hands.</strong> The NHS suggests a stress ball, a fidget toy, or making a fist and tightening that arm.</li>
+<li><strong>Something in the way.</strong> Its tips also include a bandana or a tight hat, plasters on your fingertips, or cutting your hair short.</li>
+<li><strong>Something calming.</strong> Deep breathing, a bath, exercise, and telling someone you trust. <a href="../urge-surfing/">Urge surfing</a>, waiting an urge out as it rises and passes, is another thing to try.</li>
+<li><strong>Medication.</strong> Sources disagree. The NHS says antidepressants aren't usually prescribed for it. The MSD Manual says N-acetylcysteine (NAC) and memantine worked in trials with adults, and that a small trial of NAC in children did no better than placebo. Ask a doctor before taking anything, NAC included.</li>
+</ul>
+
+<h2>When to see a doctor</h2>
+<p>The NHS says to see a GP if you're pulling out your hair, or if you have a habit of eating it. Swallowed hair can form a ball in the stomach. That's rare, but it can be dangerous. <strong>If you swallow hair and have stomach pain, nausea, vomiting or constipation, get medical help promptly, and urgently if the pain is severe or you can't stop vomiting.</strong></p>
+
+<form class="waitlist" id="hair">
+  <h2>An app for hair pulling?</h2>
+  <p>We make Gentleskin, an iPhone app for skin picking, and we're deciding whether to make one for hair pulling. It doesn't exist yet. Leave your email and I'll write to you if it does. I won't use it for anything else.</p>
+  <div class="waitlist-row">
+    <label for="hair-email" class="sr-only">Your email</label>
+    <input type="email" id="hair-email" required autocomplete="email" placeholder="you@example.com">
+    <button type="submit">I'd want that</button>
+  </div>
+</form>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li><a href="https://www.msdmanuals.com/professional/psychiatric-disorders/obsessive-compulsive-and-related-disorders/trichotillomania">MSD Manual Professional Edition: Trichotillomania</a> (summarises the DSM-5-TR criteria)</li>
+  <li><a href="https://www.nhs.uk/mental-health/conditions/trichotillomania/">NHS: Trichotillomania (hair pulling disorder)</a></li>
+  <li><a href="https://medlineplus.gov/ency/article/001517.htm">MedlinePlus: Trichotillomania</a></li>
+  <li><a href="https://dermnetnz.org/topics/trichotillomania">DermNet: Trichotillomania</a></li>
+</ol>
+
+<p class="note">General information, not medical advice. More in <a href="../">all guides</a>.</p>
+</article>
+</main>
+<script>
+// Hair pulling sign-up: the email goes only to the Gentleskin inbox; PostHog gets the count (web_waitlist, list: hair), never the address
+(function () {
+  var MAIL = "https://script.google.com/macros/s/AKfycbx5FFmQNxbqSZ55uJkv7wM7KQaqhf747fK4VAC6R--mrVrTrjJMEicLmvQ31OlL0XoJDg/exec";
+  var from = (new URLSearchParams(location.search).get("from") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
+  var f = document.getElementById("hair"), input = document.getElementById("hair-email"), started = false;
+  input.addEventListener("focus", function () {
+    if (started) return;
+    started = true;
+    if (window.posthog) posthog.capture("web_waitlist_start", { list: "hair", from: from });
+  });
+  f.onsubmit = function (e) {
+    e.preventDefault();
+    var email = input.value.trim();
+    if (!email) return;
+    var device = ["Android", "iPhone", "iPad", "Windows", "Mac OS X", "Linux"].find(function (d) { return navigator.userAgent.indexOf(d) >= 0; }) || "?";
+    if (window.posthog) posthog.capture("web_waitlist", { list: "hair", device: device, from: from });
+    try {
+      fetch(MAIL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, keepalive: true,
+        body: JSON.stringify({ text: "Hair pulling waitlist: " + email, votes: "", round: "waitlist-hair", page: location.pathname,
+          from: (from || document.referrer || "direct") + " · " + device }) });
+    } catch (err) {}
+    f.innerHTML = '<h2>Thank you.</h2><p>I\'ll write to you if there\'s an app for hair pulling.</p>';
+  };
+})();
+</script>
