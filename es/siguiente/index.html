@@ -125,12 +125,12 @@ document.addEventListener("click", function (e) {
 .hg-panel[hidden] { display: none; }
 .hg-rule { text-align: center; font-size: 15px; margin: 0 auto; max-width: 32em; color: var(--ink); text-wrap: balance; }
 @media (min-width: 760px) { .nx-hands .nx-cplay { grid-template-columns: minmax(0, 380px) minmax(0, 300px); justify-content: center; align-items: start; gap: 28px; } }
-.hg-board { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
+.hg-board { position: relative; width: 100%; max-width: 260px; margin: 0 auto; }
 .hg-board canvas { display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-radius: 22px; max-width: 100%; margin: 0 auto; box-shadow: 0 6px 14px rgba(62,43,41,.08); }
 .hg-sound { margin-left: auto; width: 38px; height: 38px; display: grid; place-items: center; padding: 0 !important; border-radius: 50% !important; }
 .hg-sound svg { width: 20px; height: 20px; }
 .hg-sound[aria-pressed="false"] { color: var(--sub) !important; }
-.hg-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; max-width: 300px; margin: 0 auto; font: 600 13px var(--sans); color: var(--sub); font-variant-numeric: tabular-nums; }
+.hg-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; max-width: 260px; margin: 0 auto; font: 600 13px var(--sans); color: var(--sub); font-variant-numeric: tabular-nums; }
 .hg-toast { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); font: italic 24px var(--serif); color: var(--ink); background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 8px 18px; pointer-events: none; opacity: 0; transition: opacity .35s; }
 .hg-toast.on { opacity: 1; }
 .hg-pickbar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 14px; margin: 16px 18px 18px; }
@@ -635,8 +635,14 @@ const G = ["#DE8E7C", "#E9C468", "#88AA9B", "#D2789B", "#7FA7BE", "#A797C8"];
 const easeOut = t => 1 - Math.pow(1 - t, 3), easeIn = t => t * t * t;
 function hex(h){ h = h.replace("#", ""); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
 function mix(a, b, f){ const A = hex(a), B = hex(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * f).toString(16).padStart(2, "0")).join(""); }
+// Boards stay small (2026-12-03, Tomas: "make the games smaller"): at most BOARD_W wide and BOARD_H tall.
+// aspect is a number, or a function of the width for boards with a fixed band.
+const BOARD_W = 260, BOARD_H = 330;
 function fit(cv, aspect){
-  const w = Math.min(cv.parentElement.clientWidth || 360, 400), h = Math.round(w * aspect), d = window.devicePixelRatio || 1;
+  const A = typeof aspect === "function" ? aspect : () => aspect;
+  let w = Math.min(cv.parentElement.clientWidth || 360, BOARD_W);
+  for (let i = 0; i < 6 && w * A(w) > BOARD_H + .5; i++) w = Math.floor(w * BOARD_H / (w * A(w)));
+  const h = Math.round(w * A(w)), d = window.devicePixelRatio || 1;
   if (cv._w !== w || cv._h !== h){ cv._w = w; cv._h = h; cv.width = Math.round(w*d); cv.height = Math.round(h*d); cv.style.width = w + "px"; cv.style.height = h + "px"; }
   const x = cv.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); x.lineJoin = "round"; x.lineCap = "round";
   return { x, w, h };
@@ -783,7 +789,7 @@ const Fit = (() => {
   }
   function tick(){ draw(); }
   function draw(){
-    const w0 = Math.min(cv.parentElement.clientWidth || 360, 400), { x, w, h } = fit(cv, (geom(w0).h + BAND) / w0), { cs, ty, th } = geom(w);
+    const { x, w, h } = fit(cv, w0 => (geom(w0).h + BAND) / w0), { cs, ty, th } = geom(w);
     x.clearRect(0, 0, w, h); paper(x, w, h); buddy.draw(x, w - 52, BAND/2 + 8, 66); x.save(); x.translate(0, BAND);
     // the board
     for (let k = 0; k < N*N; k++){ const gx = k % N, gy = (k / N) | 0; rr(x, M + gx*cs + cs*.06, M + gy*cs + cs*.06, cs*.88, cs*.88, cs*.2); x.fillStyle = WELL; x.fill(); }
@@ -1023,7 +1029,7 @@ const Slide = (() => {
     }
   }
   function draw(){
-    const w0 = Math.min(cv.parentElement.clientWidth || 360, 400), { x, w, h } = fit(cv, (w0 + BAND) / w0), { cs, o } = geom(w);
+    const { x, w, h } = fit(cv, w0 => (w0 + BAND) / w0), { cs, o } = geom(w);
     x.clearRect(0, 0, w, h); paper(x, w, h); buddy.draw(x, w - 52, BAND/2 + 8, 66); x.save(); x.translate(0, BAND);
     rr(x, o - 2, o - 2, cs*N + 4, cs*N + 4, 14); x.fillStyle = WELL; x.fill(); x.lineWidth = 1.6; x.strokeStyle = INK; x.stroke();
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++){ x.beginPath(); x.arc(o + (i+.5)*cs, o + (j+.5)*cs, 1.8, 0, 7); x.fillStyle = HAIR; x.fill(); }
@@ -1159,7 +1165,7 @@ const Eels = (() => {
     const l = pts[pts.length-1]; x.lineTo(l[0], l[1]);
   }
   function draw(){
-    const w0 = Math.min(cv.parentElement.clientWidth || 360, 400), cs0 = (w0 - 2*M)/CW, { x, w, h } = fit(cv, (CH*cs0 + 2*M + BAND) / w0), { cs, o } = geom(w);
+    const { x, w, h } = fit(cv, w0 => (CH*(w0 - 2*M)/CW + 2*M + BAND) / w0), { cs, o } = geom(w);
     x.clearRect(0, 0, w, h); paper(x, w, h); buddy.draw(x, w - 52, BAND/2 + 8, 66); x.save(); x.translate(0, BAND);
     for (let i = 0; i < CW; i++) for (let j = 0; j < CH; j++){ x.beginPath(); x.arc(o + (i+.5)*cs, o + (j+.5)*cs, 2, 0, 7); x.fillStyle = HAIR; x.fill(); }
     for (const hl of holes){
@@ -1424,7 +1430,7 @@ const Pour = (() => {
     x.restore();
   }
   function draw(){
-    const w0 = Math.min(cv.parentElement.clientWidth || 360, 400), { x, w, h } = fit(cv, (lay(w0).h + BAND) / w0), L = lay(w);
+    const { x, w, h } = fit(cv, w0 => (lay(w0).h + BAND) / w0), L = lay(w);
     x.clearRect(0, 0, w, h); paper(x, w, h); buddy.draw(x, w - 52, BAND/2 + 8, 66); x.save(); x.translate(0, BAND);
     jars.forEach((j, i) => {
       if (anim && anim.a === i) return;
