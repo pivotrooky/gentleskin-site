@@ -18,8 +18,8 @@ OUT = os.path.join(ROOT, "content", "71-es-siguiente.html")
 PAIRS = [
     # header
     ("title: What should Gentleskin build next? | Gentleskin", "title: ¿Qué debería agregar Gentleskin? | Gentleskin"),
-    ("description: What Gentleskin, the skin picking app, could build next: small games for your hands, a progress calendar and a notebook. Try them in your browser and vote.",
-     "description: Lo que Gentleskin, la app para la dermatilomanía, podría agregar: juegos chiquitos para tus manos, un calendario de avance y un cuaderno. Pruébalos en el navegador y vota."),
+    ("description: What Gentleskin, the skin picking app, could build next: small games for your hands, a community, a progress calendar and a notebook. Try them in your browser and vote.",
+     "description: Lo que Gentleskin, la app para la dermatilomanía, podría agregar: juegos chiquitos para tus manos, una comunidad, un calendario de avance y un cuaderno. Pruébalos en el navegador y vota."),
     # 1 something for your hands (the games shelf)
     ('aria-label="Games"', 'aria-label="Juegos"'),
     ('aria-label="Sound on" title="Sound on" hidden></button>', 'aria-label="Sonido" title="Sonido" hidden></button>'),
@@ -88,6 +88,26 @@ PAIRS = [
     ('"Undo"', '"Deshacer"'),
     ('<button class="nx-vote" type="button">Pick</button>', '<button class="nx-vote" type="button">Elegir</button>'),
     (': "Pick";', ': "Elegir";'),
+    # 2 community
+    ("<h2><em>Community</em></h2>", "<h2><em>Comunidad</em></h2>"),
+    ("<p>Short notes from other people who pick. Read them when an urge comes. Write one when you want.</p>",
+     "<p>Notas cortas de otras personas que se pellizcan. Léelas cuando llega un impulso. Escribe una cuando quieras.</p>"),
+    ('placeholder="Write a note" aria-label="Write a note"', 'placeholder="Escribe una nota" aria-label="Escribe una nota"'),
+    ('aria-label="Replies"', 'aria-label="Respuestas"'),
+    ('data-o="out" aria-checked="true">Out there</button>', 'data-o="out" aria-checked="true">Sin respuestas</button>'),
+    ('data-o="open" aria-checked="false">Open to replies</button>', 'data-o="open" aria-checked="false">Abierta a respuestas</button>'),
+    ('id="nx-cm-post" disabled>Post</button>', 'id="nx-cm-post" disabled>Publicar</button>'),
+    ("<span>Newest first</span><small>Sample notes</small>", "<span>Las más nuevas primero</span><small>Notas de ejemplo</small>"),
+    ('ago: "6 min", t: "It feels like it will last forever. It never has, not once."', 'ago: "6 min", t: "Parece que va a durar para siempre. Nunca duró, ni una vez."'),
+    ('ago: "1 h", t: "Does anyone else pick more when they\'re bored than when they\'re stressed? For me it\'s Sunday afternoons."',
+     'ago: "1 h", t: "¿A alguien más le pasa más con el aburrimiento que con el estrés? A mí, los domingos por la tarde."'),
+    ('t: "Sundays for me too. I go for a walk at three now, even a short one."', 't: "A mí también los domingos. Ahora salgo a caminar a las tres, aunque sea un rato."'),
+    ('ago: "1 day", t: "Third time tonight. It still counts. Stay on the water."', 'ago: "1 día", t: "Tercera vez esta noche. Igual cuenta. Quédate en el agua."'),
+    ('"This helped", "h"', '"Me ayudó", "h"'),
+    ('"Me too", "m"', '"A mí también", "m"'),
+    ('n.rs ? "Open to replies" : "Out there"', 'n.rs ? "Abierta a respuestas" : "Sin respuestas"'),
+    ('n.rs.length === 1 ? "1 reply" : n.rs.length + " replies"', 'n.rs.length === 1 ? "1 respuesta" : n.rs.length + " respuestas"'),
+    ('by: "You", ago: "now"', 'by: "Tú", ago: "ahora"'),
     # 2 calendar
     ("A progress <em>calendar</em>", "Un calendario de <em>avances</em>"),
     ("<p>Each day gets a colour from what you logged. Stopping partway and riding out an urge both count.</p>",

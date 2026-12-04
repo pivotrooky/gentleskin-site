@@ -1,5 +1,5 @@
 title: ¿Qué debería agregar Gentleskin? | Gentleskin
-description: Lo que Gentleskin, la app para la dermatilomanía, podría agregar: juegos chiquitos para tus manos, un calendario de avance y un cuaderno. Pruébalos en el navegador y vota.
+description: Lo que Gentleskin, la app para la dermatilomanía, podría agregar: juegos chiquitos para tus manos, una comunidad, un calendario de avance y un cuaderno. Pruébalos en el navegador y vota.
 path: es/siguiente/
 lang: es
 alt: next/
@@ -88,12 +88,12 @@ ct: web_next
 .hg-panel[hidden] { display: none; }
 .hg-rule { text-align: center; font-size: 15px; margin: 0 auto; max-width: 32em; color: var(--ink); text-wrap: balance; }
 @media (min-width: 760px) { .nx-hands .nx-cplay { grid-template-columns: minmax(0, 380px) minmax(0, 300px); justify-content: center; align-items: start; gap: 28px; } }
-.hg-board { position: relative; width: 100%; max-width: 400px; margin: 0 auto; }
+.hg-board { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
 .hg-board canvas { display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-radius: 22px; max-width: 100%; margin: 0 auto; box-shadow: 0 6px 14px rgba(62,43,41,.08); }
 .hg-sound { margin-left: auto; width: 38px; height: 38px; display: grid; place-items: center; padding: 0 !important; border-radius: 50% !important; }
 .hg-sound svg { width: 20px; height: 20px; }
 .hg-sound[aria-pressed="false"] { color: var(--sub) !important; }
-.hg-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; max-width: 400px; margin: 0 auto; font: 600 13px var(--sans); color: var(--sub); font-variant-numeric: tabular-nums; }
+.hg-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; max-width: 300px; margin: 0 auto; font: 600 13px var(--sans); color: var(--sub); font-variant-numeric: tabular-nums; }
 .hg-toast { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); font: italic 24px var(--serif); color: var(--ink); background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 8px 18px; pointer-events: none; opacity: 0; transition: opacity .35s; }
 .hg-toast.on { opacity: 1; }
 .hg-pickbar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 14px; margin: 16px 18px 18px; }
@@ -180,6 +180,30 @@ ct: web_next
 .nx-tipcard p { margin: 0; font: 17px/1.45 var(--serif); color: var(--ink); }
 .nx-fade { animation: nx-in .32s ease-out; }
 @keyframes nx-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* community (2026-12-03): short notes, newest first; This helped and Me too; out there or open to replies */
+.nx-cm-write { background: var(--paper); border: 1px solid var(--hair); border-radius: 16px; padding: 10px 12px; display: grid; gap: 8px; }
+.nx-cm-text { width: 100%; resize: none; border: 0; outline: 0; background: transparent; color: var(--ink); font: 17px/1.45 var(--serif); padding: 0; box-sizing: border-box; }
+.nx-cm-opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nx-cm-opts [role=radio] { border: 1.5px solid var(--hair); background: var(--card); color: var(--sub); font: 600 12.5px var(--sans); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.nx-cm-opts [aria-checked=true] { border-color: var(--ink); color: var(--ink); }
+.nx-cm-post { margin-left: auto; border: 0; background: var(--rose); color: var(--on-rose); font: 600 13.5px var(--sans); padding: 7px 16px; border-radius: 999px; cursor: pointer; }
+.nx-cm-post:disabled { opacity: .4; cursor: default; }
+.nx-cm-head { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 0 0; }
+.nx-cm-head span { font: 800 10px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.nx-cm-head small { font: 600 12px var(--sans); color: var(--sub); }
+.nx-cm-list { display: grid; align-content: start; max-height: 340px; overflow-y: auto; overscroll-behavior: contain; margin-right: -6px; padding-right: 6px; }
+.nx-cm-note { padding: 12px 0; border-top: 1px solid #F4E4E8; display: grid; gap: 7px; }
+.nx-cm-note.nx-fade { animation: nx-in .32s ease-out; }
+.nx-cm-by { font: 600 12px var(--sans); color: var(--sub); }
+.nx-cm-note p { margin: 0; font: 16.5px/1.45 var(--serif); color: var(--ink); }
+.nx-cm-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nx-cm-acts button { border: 1px solid var(--hair); background: var(--card); color: var(--sub); font: 600 12.5px var(--sans); padding: 5px 10px; border-radius: 999px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.nx-cm-acts button[aria-pressed=true] { background: var(--sage-tint); border-color: #cfe0d3; color: var(--sage); }
+.nx-cm-acts .nx-cm-rep { border: 0; background: none; padding: 5px 2px; margin-left: auto; color: var(--rose); }
+.nx-cm-acts .nx-cm-tag { font: 600 12px var(--sans); color: var(--mute); margin-left: auto; }
+.nx-cm-replies { margin-left: 12px; padding-left: 12px; border-left: 2px solid var(--hair); display: grid; gap: 8px; }
+.nx-cm-replies p { font-size: 15.5px; }
+.nx-cm-replies[hidden] { display: none; }
 .nx-btn { justify-self: start; border: 0; background: var(--rose); color: var(--on-rose); font: 600 14px var(--sans); padding: 9px 18px; border-radius: 999px; cursor: pointer; }
 .nx-btn:disabled { opacity: .45; cursor: default; }
 
@@ -274,6 +298,24 @@ ct: web_next
   </article>
 
   <div class="nx-q nx-q2"><span class="nx-qn">2</span><div><h2>¿Y cuál de <em>estas?</em></h2><p>Elige una.</p></div></div>
+  <article class="nx-card" data-f="community">
+    <div class="nx-top"><h2><em>Comunidad</em></h2>
+      <p>Notas cortas de otras personas que se pellizcan. Léelas cuando llega un impulso. Escribe una cuando quieras.</p></div>
+    <div class="nx-play">
+      <div class="nx-cm-write">
+        <textarea class="nx-cm-text" id="nx-cm-text" maxlength="280" rows="2" placeholder="Escribe una nota" aria-label="Escribe una nota"></textarea>
+        <div class="nx-cm-opts" role="radiogroup" aria-label="Respuestas">
+          <button type="button" role="radio" data-o="out" aria-checked="true">Sin respuestas</button>
+          <button type="button" role="radio" data-o="open" aria-checked="false">Abierta a respuestas</button>
+          <button type="button" class="nx-cm-post" id="nx-cm-post" disabled>Publicar</button>
+        </div>
+      </div>
+      <p class="nx-cm-head"><span>Las más nuevas primero</span><small>Notas de ejemplo</small></p>
+      <div class="nx-cm-list" id="nx-cm-list"></div>
+    </div>
+    <div class="nx-vote-bar"><span>¿Esta?</span><button class="nx-vote" type="button">Elegir</button></div>
+  </article>
+
   <article class="nx-card" data-f="calendar">
     <div class="nx-top"><h2>Un calendario de <em>avances</em></h2>
       <p>Cada día tiene un color según lo que registraste. Frenar a mitad y aguantar un impulso también cuentan.</p></div>
@@ -435,6 +477,61 @@ ct: web_next
       if (!asking) { asking = true; state(); return; }
       pages.splice(editing, 1); editing = -1; asking = false; note.value = "";
       store(); draw(); flash("Borrado");
+    };
+    draw();
+  })();
+
+  // 2 · community: sample notes, newest first. This helped and Me too; a note is
+  // out there (no replies) or open to replies. A note written here stays in memory.
+  (function () {
+    var list = $("nx-cm-list"), text = $("nx-cm-text"), post = $("nx-cm-post");
+    if (!list) return;
+    var notes = [
+      { by: "Tidepool 4", ago: "6 min", t: "Parece que va a durar para siempre. Nunca duró, ni una vez.", h: 3, m: 1 },
+      { by: "Pebble 7", ago: "1 h", t: "¿A alguien más le pasa más con el aburrimiento que con el estrés? A mí, los domingos por la tarde.", h: 0, m: 4,
+        rs: [{ by: "Lark 33", t: "A mí también los domingos. Ahora salgo a caminar a las tres, aunque sea un rato." }] },
+      { by: "Heron 8", ago: "1 día", t: "Tercera vez esta noche. Igual cuenta. Quédate en el agua.", h: 5, m: 2 }
+    ];
+    var choice = "out";
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function chip(n, label, key) {
+      var b = el("button"); b.type = "button";
+      var paint = function () { b.textContent = label + " · " + (n[key] + (n[key + "On"] ? 1 : 0)); b.setAttribute("aria-pressed", n[key + "On"] ? "true" : "false"); };
+      b.onclick = function () { n[key + "On"] = !n[key + "On"]; paint(); tried("community"); if (window.posthog) posthog.capture("next_community_react", { what: key === "h" ? "helped" : "me_too", on: !!n[key + "On"], round: ROUND }); };
+      paint(); return b;
+    }
+    function draw(fresh) {
+      list.innerHTML = "";
+      notes.forEach(function (n, i) {
+        var d = el("div", "nx-cm-note" + (fresh && i === 0 ? " nx-fade" : ""));
+        d.appendChild(el("span", "nx-cm-by", n.by + " · " + n.ago));
+        d.appendChild(el("p", "", n.t));
+        var acts = el("div", "nx-cm-acts");
+        if (n.mine) acts.appendChild(el("span", "nx-cm-tag", n.rs ? "Abierta a respuestas" : "Sin respuestas"));
+        else { acts.appendChild(chip(n, "Me ayudó", "h")); acts.appendChild(chip(n, "A mí también", "m")); }
+        d.appendChild(acts);
+        if (n.rs && n.rs.length) {
+          var box = el("div", "nx-cm-replies"); box.hidden = !n.open;
+          n.rs.forEach(function (r) { box.appendChild(el("span", "nx-cm-by", r.by)); box.appendChild(el("p", "", r.t)); });
+          var rb = el("button", "nx-cm-rep", n.rs.length === 1 ? "1 respuesta" : n.rs.length + " respuestas"); rb.type = "button";
+          rb.onclick = function () { n.open = !n.open; box.hidden = !n.open; tried("community"); };
+          acts.appendChild(rb); d.appendChild(box);
+        }
+        list.appendChild(d);
+      });
+    }
+    document.querySelectorAll(".nx-cm-opts [role=radio]").forEach(function (b) {
+      b.onclick = function () {
+        choice = b.dataset.o; tried("community");
+        document.querySelectorAll(".nx-cm-opts [role=radio]").forEach(function (o) { o.setAttribute("aria-checked", o === b ? "true" : "false"); });
+      };
+    });
+    text.addEventListener("input", function () { post.disabled = !text.value.trim(); tried("community"); });
+    post.onclick = function () {
+      var t = text.value.trim(); if (!t) return;
+      notes.unshift({ by: "Tú", ago: "ahora", t: t, mine: true, rs: choice === "open" ? [] : null });
+      text.value = ""; post.disabled = true; draw(true);
+      if (window.posthog) posthog.capture("next_community_posted", { chars: t.length, replies: choice, round: ROUND });
     };
     draw();
   })();
