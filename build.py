@@ -100,7 +100,7 @@ def add_answer(body, answer, lang):
     return body[:m.end()] + box + body[m.end():]
 
 
-def shell(title, description, path, body, depth, kind, image="img/header.jpg", ct=None, lang="en", alt=None, answer=None, private=False):
+def shell(title, description, path, body, depth, kind, image="img/header.jpg", ct=None, lang="en", alt=None, answer=None, private=False, updated=None):
     up = "../" * depth
     url = SITE + "/" + path
     c = CHROME[lang]
@@ -125,7 +125,7 @@ def shell(title, description, path, body, depth, kind, image="img/header.jpg", c
     if kind == "article":
         ld.append({
             "@context": "https://schema.org", "@type": "Article", "headline": title,
-            "description": description, "dateModified": UPDATED, "mainEntityOfPage": url,
+            "description": description, "dateModified": updated or UPDATED, "mainEntityOfPage": url,
             "author": {"@type": "Organization", "name": "Gentleskin"}, "inLanguage": lang,
         })
         if answer:
@@ -209,7 +209,7 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         page = shell(meta["title"], meta["description"], path, body, path.count("/"), kind,
                      meta.get("image", "img/header.jpg"), meta.get("ct"),
-                     meta.get("lang", "en"), meta.get("alt"), meta.get("answer"), "private" in meta)
+                     meta.get("lang", "en"), meta.get("alt"), meta.get("answer"), "private" in meta, meta.get("updated"))
         open(os.path.join(out_dir, "index.html"), "w").write(page)
         pages.append((path, meta))
         print("wrote", path or "/")
