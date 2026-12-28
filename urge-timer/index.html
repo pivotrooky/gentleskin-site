@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urge timer for skin picking: ride it out, free | Gentleskin</title>
+<meta name="description" content="A free urge timer for skin picking. Keep a finger on the water and wait out the urge for 30 seconds, 1, 3 or 5 minutes. Works in your browser, nothing to install.">
+<link rel="canonical" href="https://gentleskin.app/urge-timer/">
+<meta name="apple-itunes-app" content="app-id=6789245158">
+<meta property="og:title" content="Urge timer for skin picking: ride it out, free | Gentleskin">
+<meta property="og:description" content="A free urge timer for skin picking. Keep a finger on the water and wait out the urge for 30 seconds, 1, 3 or 5 minutes. Works in your browser, nothing to install.">
+<meta property="og:image" content="https://gentleskin.app/img/header.jpg">
+<meta property="og:url" content="https://gentleskin.app/urge-timer/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF1F3">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Castoro:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=d70224c8">
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag identify alias people.set people.set_once set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_CfdvY9vZ7tsSTz7Pk83aE6ErFdW7F2CEennZUE8FTcmY", {api_host: "https://us.i.posthog.com", cookieless_mode: "always", capture_pageview: true, capture_pageleave: true, enable_heatmaps: true, autocapture: true});
+var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+posthog.register({site: "gentleskin.app", tz: tz, browser_lang: navigator.language || ""});
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href*='apps.apple.com']");
+  if (!a) return;
+  var place = a.closest(".hero") ? "hero" : a.closest("nav") ? "nav" : a.closest(".cta-line") ? "guide_end" : "other";
+  posthog.capture("web_store_click", {place: place, page: location.pathname});
+});
+</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Gentleskin: Skin Picking", "operatingSystem": "iOS", "applicationCategory": "HealthApplication", "url": "https://gentleskin.app/", "installUrl": "https://apps.apple.com/app/apple-store/id6789245158?pt=668857691&ct=web&mt=8", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "7-day free trial, then a yearly or monthly membership"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does an urge to pick last?", "acceptedAnswer": {"@type": "Answer", "text": "There's no fixed number. The Veterans Affairs guide says many people notice a craving goes after a few minutes of urge surfing. Some urges are gone in seconds, and some come back several times. Start with a length you believe you can do."}}, {"@type": "Question", "name": "What if I pick anyway?", "acceptedAnswer": {"@type": "Answer", "text": "Then you picked, and you also waited. Clean the spot, cover it, and use the timer again next time. A wave you left halfway still put some time between the urge and the pick."}}, {"@type": "Question", "name": "Can I use it for hair pulling or nail biting?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The wave doesn't care what the urge is for."}}, {"@type": "Question", "name": "Is it free, and does it save anything?", "acceptedAnswer": {"@type": "Answer", "text": "It's free and there's no account. Your browser remembers how many waves you've finished here, on this device only. We count how often the timer is started and finished, without cookies or your name."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../img/icon.png" alt="">Gentleskin</a>
+  <nav><a href="../skin-picking-test/">Test</a><a href="../guides/">Guides</a><a class="get" href="https://apps.apple.com/app/apple-store/id6789245158?pt=668857691&ct=web_nav&mt=8">Get the app</a></nav>
+</div></header>
+<style>
+/* The stage: the app's wave, full width under the top bar. */
+.ut { position: relative; height: clamp(440px, calc(100svh - 62px - 70px), 720px); overflow: hidden; background: linear-gradient(var(--paper) 0%, #F9E6EA 62%, #F8DDE2 100%); }
+.ut canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ut-water { cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.ut-copy { position: absolute; inset: 0 0 auto; text-align: center; padding: 6px 20px 0; pointer-events: none; transition: opacity .35s; }
+.ut-copy > * { pointer-events: auto; }
+.ut h1, .ut-now { font: 400 clamp(28px, 3.6vw, 40px)/1.15 var(--serif); color: var(--ink); margin: 0 0 6px; }
+.ut-sub { margin: 0 auto; font-size: 16.5px; line-height: 1.45; color: var(--body); min-height: 1.45em; max-width: 30em; text-wrap: balance; }
+.ut-lengths { border: 0; margin: 14px 0 0; padding: 0; display: flex; justify-content: center; gap: 8px; }
+.ut-lengths button { border: 1.5px solid #E6CBD3; background: var(--card); color: var(--rose); border-radius: 999px; font: 600 15.5px/1 var(--sans); padding: 12px 16px; min-width: 66px; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+.ut-lengths button[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); color: var(--on-rose); }
+.ut-dots { display: flex; justify-content: center; gap: 5px; margin: 18px 0 0; }
+.ut-dots i { width: 7px; height: 7px; border-radius: 50%; background: #EBCBD3; transition: background .4s; }
+.ut-dots i.on { background: var(--rose); }
+.ut.held .ut-dots i.on { background: #C89AA6; }
+.ut-left { margin: 8px 0 0; font: 600 16px var(--sans); color: var(--body); font-variant-numeric: tabular-nums; }
+.ut-tools { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center; gap: 10px; pointer-events: none; }
+.ut-tools button { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: rgba(255,249,250,.9); color: var(--ink); font: 600 15px/1 var(--sans); padding: 12px 18px; min-height: 44px; cursor: pointer; }
+.ut-tools svg { width: 20px; height: 20px; }
+.ut-key:not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0 !important; min-height: 0 !important; overflow: hidden; clip: rect(0 0 0 0); }
+.ut button:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.ut-shore { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 26px; display: block; pointer-events: none; }
+.ut [hidden] { display: none; }
+.ut-done { position: absolute; left: 50%; top: 10px; translate: -50% 0; width: min(440px, calc(100% - 32px)); background: var(--card); border: 1px solid var(--hair); border-radius: 24px; padding: 20px 22px 22px; text-align: center; box-shadow: 0 16px 40px rgba(62,43,41,.12); animation: ut-in .45s ease-out; }
+@keyframes ut-in { from { opacity: 0; transform: translateY(8px); } }
+.ut-done h2 { margin: 0 0 4px; font-size: 27px; }
+.ut-done p { margin: 0; font-size: 16.5px; line-height: 1.5; }
+.ut-done .ut-ask { margin: 14px 0 0; font-weight: 600; color: var(--ink); }
+.ut-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.ut-row button, .ut-row a { border: 1.5px solid var(--rose); background: transparent; color: var(--rose); border-radius: 999px; font: 600 16px/1 var(--sans); padding: 13px 20px; cursor: pointer; text-decoration: none; }
+.ut-row .main { background: var(--rose); color: var(--on-rose); }
+.ut-row .main:hover { background: var(--rose-deep); }
+.ut-done div > p:first-child:not(.ut-ask) { margin-top: 10px; }
+.ut-count { margin-top: 12px !important; font-size: 14.5px !important; color: var(--sub); }
+.ut-after { padding-top: 30px; }
+.ut-steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.ut-steps li { counter-increment: s; position: relative; padding: 0 0 0 46px; margin: 16px 0; }
+.ut-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--water); color: #fff; font: 600 15px/30px var(--sans); text-align: center; }
+.ut-steps strong { color: var(--ink); }
+@media (max-width: 360px) { .ut-copy { padding: 0 14px; } .ut-lengths { gap: 5px; } .ut-lengths button { padding: 12px 10px; min-width: 0; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .ut-done { animation: none; } }
+</style>
+<main>
+<section class="ut" id="ut" aria-label="Urge timer">
+  <canvas id="ut-light" aria-hidden="true"></canvas>
+  <canvas id="ut-water" class="ut-water" aria-hidden="true"></canvas>
+  <svg class="ut-shore" viewBox="0 0 1440 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF1F3" d="M0 15C180 3 330 5 520 13s360 11 540 2 280-9 380-2v13H0z"/></svg>
+  <div class="ut-copy" id="ut-idle">
+    <h1>Urge timer</h1>
+    <p class="ut-sub" id="ut-how">Keep a finger on the water until the urge to pick passes.</p>
+    <div class="ut-lengths" id="ut-lengths" role="group" aria-label="How long">
+      <button type="button" data-s="30" aria-pressed="false">30 sec</button>
+      <button type="button" data-s="60" aria-pressed="true">1 min</button>
+      <button type="button" data-s="180" aria-pressed="false">3 min</button>
+      <button type="button" data-s="300" aria-pressed="false">5 min</button>
+    </div>
+  </div>
+  <div class="ut-copy" id="ut-ride" hidden>
+    <p class="ut-now">Ride it out</p>
+    <p class="ut-sub" id="ut-state" role="status"></p>
+    <div class="ut-dots" id="ut-dots" aria-hidden="true"></div>
+    <p class="ut-left" id="ut-left" role="timer" aria-live="off"></p>
+  </div>
+  <div class="ut-done" id="ut-done" role="group" aria-labelledby="ut-done-t" hidden>
+    <h2 id="ut-done-t" tabindex="-1" style="outline:none">The wave passed.</h2>
+    <p id="ut-done-line"></p>
+    <div id="ut-ask">
+      <p class="ut-ask">How is the urge now?</p>
+      <div class="ut-row"><button type="button" id="ut-quieter">Quieter</button><button type="button" id="ut-still">Still there</button></div>
+    </div>
+    <div id="ut-quiet-next" hidden>
+      <p>Give your hands something else for a few minutes: a cushion, a warm mug, some hand cream.</p>
+      <div class="ut-row"><a class="main" href="https://apps.apple.com/app/apple-store/id6789245158?pt=668857691&ct=web_urge_timer&mt=8">Get the app</a><button type="button" class="again">Another wave</button></div>
+      <p class="ut-count">On iPhone, the app keeps each urge you get through on a chart. The wave is free there too.</p>
+    </div>
+    <div id="ut-still-next" hidden>
+      <p>Some urges come back a few times. Move away from where this one started, then ride another.</p>
+      <div class="ut-row"><button type="button" class="main" id="ut-longer"></button><button type="button" class="again">Choose a length</button></div>
+    </div>
+    <p class="ut-count" id="ut-count" hidden></p>
+  </div>
+  <div class="ut-tools">
+    <button type="button" id="ut-key" class="ut-key">Start the wave</button>
+    <button type="button" id="ut-sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="ut-waves" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="ut-mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sea sound</span></button>
+  </div>
+</section>
+
+<div class="narrow">
+<article class="ut-after">
+<p>An urge to pick feels like it will keep growing until you give in. It rises, stays high for a bit, and comes down. This timer gives your hand somewhere to be while that happens.</p>
+
+<h2>How it works</h2>
+<ol class="ut-steps">
+  <li><strong>Pick a length.</strong> If waiting sounds impossible, take 30 seconds. You can always ride another.</li>
+  <li><strong>Touch the water.</strong> The wave comes up. At its highest it stops and waits for you, so if you lift your finger, nothing is lost.</li>
+  <li><strong>Notice the urge while you hold on.</strong> Find where it is: your fingertips, your jaw, a pull toward the mirror. You don't have to push it away.</li>
+</ol>
+
+<h2>Why waiting can work</h2>
+<p>This is called <a href="../guides/urge-surfing/">urge surfing</a>. The psychologist Alan Marlatt developed it for addiction. The US Department of Veterans Affairs teaches it for cravings, and describes them as ocean waves that start small, grow to a peak, then break and fade.</p>
+<p>In a study of 123 student smokers, the people who were taught urge surfing had urges as strong as everyone else's. Over the next week they smoked much less anyway. The urge was still there, and they did something different with it.</p>
+<p>That study was about smoking. We don't know of one that has tested urge surfing by itself for skin picking. Therapists do use the same idea, along with <a href="../guides/how-to-stop-picking-skin/">giving your hands something else to do</a>.</p>
+
+<h2>If the urge comes back</h2>
+<p>That happens. Go to another room first, or put the phone down if that's where it started. The NHS suggests keeping your hands busy with a soft ball or gloves, and moisturising when you feel the urge. Then ride another wave if you want one.</p>
+<p>If the same moment keeps setting it off, the <a href="../skin-picking-test/">skin picking test</a> helps you see what that moment has in common with the others.</p>
+
+<h2>Questions</h2>
+<details><summary>How long does an urge to pick last?</summary>
+<p>There's no fixed number. The Veterans Affairs guide says many people notice a craving goes after a few minutes of urge surfing. Some urges are gone in seconds, and some come back several times. Start with a length you believe you can do.</p></details>
+<details><summary>What if I pick anyway?</summary>
+<p>Then you picked, and you also waited. Clean the spot, cover it, and use the timer again next time. A wave you left halfway still put some time between the urge and the pick.</p></details>
+<details><summary>Can I use it for hair pulling or nail biting?</summary>
+<p>Yes. The wave doesn't care what the urge is for.</p></details>
+<details><summary>Is it free, and does it save anything?</summary>
+<p>It's free and there's no account. Your browser remembers how many waves you've finished here, on this device only. We count how often the timer is started and finished, without cookies or your name.</p></details>
+
+<h2>When a timer isn't enough</h2>
+<p>If you can't stop, if you have cuts that don't heal within a few days, or if picking is upsetting you or getting in the way of your life, the NHS says to see a doctor. <a href="../guides/find-help-for-skin-picking/">How to find help</a> has therapist directories and what to ask.</p>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li><a href="https://www.mirecc.va.gov/visn5/EBT/CBT-SUD/Urge-Surfing.asp">US Department of Veterans Affairs: Urge surfing</a></li>
+  <li>Bowen S, Marlatt A. <a href="https://pubmed.ncbi.nlm.nih.gov/20025372/">Surfing the urge: brief mindfulness-based intervention for college student smokers</a>. Psychol Addict Behav. 2009;23(4):666-671.</li>
+  <li><a href="https://www.nhs.uk/mental-health/conditions/skin-picking-disorder/">NHS: Skin picking disorder</a></li>
+</ol>
+
+<p class="cta-line">The wave comes from Gentleskin, an iPhone app for skin picking. There it also has a widget, something else to do with your hands, and a chart of the urges you got through. <a href="https://apps.apple.com/app/apple-store/id6789245158?pt=668857691&ct=web_urge_timer&mt=8">See it on the App Store</a>.</p>
+<p class="note">General information, not medical advice.</p>
+</article>
+</div>
+</main>
+<script src="../tools/star.js?v=1"></script>
+<script src="../tools/urge-timer.js?v=1"></script>
+
+<footer><div class="wrap">
+  <span>Gentleskin is a self-tracking tool, not a medical device. It doesn't diagnose or treat any condition.</span>
+  <span><a href="https://pivotrooky.github.io/privacy-policies/gentleskin/">Privacy</a> · <a href="https://pivotrooky.github.io/privacy-policies/gentleskin/support/">Support</a></span>
+</div></footer>
+</body>
+</html>

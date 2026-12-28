@@ -9,10 +9,14 @@ Each content file starts with a header block, then the body HTML:
     description: One sentence for search results.
     path: guides/how-to-stop-picking-skin/   (index.html is written there)
     answer: Two or three plain sentences that answer the page's question.
+    updated: 2026-12-28   (optional: this page's date in the sitemap, when newer than UPDATED)
+    private: yes   (optional: no click tracking on the page, for answers that must not leave it)
     ---
 
 `answer:` (guides) is shown in a box under the title and goes into the
 Article JSON-LD as `abstract`, so search and AI answers can quote it.
+`{{include:name}}` in a body pastes content/parts/name.html (the test is on the
+home page and on its own page).
     <h1>...</h1>
 """
 import html, json, os, re
@@ -75,10 +79,10 @@ location.replace("{url}");
 # Spanish pages (lang: es) get Spanish chrome. `alt:` in a page's header names
 # its counterpart in the other language, for hreflang.
 CHROME = {
-    "en": {"guides": "Guides", "guides_path": "guides/", "next": "What's next", "next_path": "next/?from=nav", "get": "Get the app",
+    "en": {"test": "Test", "guides": "Guides", "guides_path": "guides/", "get": "Get the app",
            "foot": "Gentleskin is a self-tracking tool, not a medical device. It doesn't diagnose or treat any condition.",
            "privacy": "Privacy", "support": "Support"},
-    "es": {"guides": "Guías", "guides_path": "es/guias/", "next": "Lo que sigue", "next_path": "es/siguiente/?from=nav", "get": "Descargar la app",
+    "es": {"guides": "Guías", "guides_path": "es/guias/", "get": "Descargar la app",
            "foot": "Gentleskin es una herramienta para registrarte, no un dispositivo médico. No diagnostica ni trata ninguna condición.",
            "privacy": "Privacidad", "support": "Ayuda"},
 }
@@ -96,10 +100,13 @@ def add_answer(body, answer, lang):
     return body[:m.end()] + box + body[m.end():]
 
 
-def shell(title, description, path, body, depth, kind, image="img/header.jpg", ct=None, lang="en", alt=None, answer=None):
+def shell(title, description, path, body, depth, kind, image="img/header.jpg", ct=None, lang="en", alt=None, answer=None, private=False):
     up = "../" * depth
     url = SITE + "/" + path
     c = CHROME[lang]
+    test = f'<a href="{up}skin-picking-test/">{c["test"]}</a>' if "test" in c else ""  # English only so far
+    body = re.sub(r"\{\{include:([\w-]+)\}\}", lambda m: open(os.path.join(ROOT, "content", "parts", m.group(1) + ".html")).read().strip(), body)
+    track = "false" if private else "true"  # a private page counts visits only, never clicks or answers
     hreflang = ""
     if alt:
         alt = alt.strip("/") + "/"
@@ -157,7 +164,7 @@ def shell(title, description, path, body, depth, kind, image="img/header.jpg", c
 <link rel="stylesheet" href="{up}style.css?v={CSS_V}">
 <script>
 !function(t,e){{var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){{function g(t,e){{var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){{t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){{var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}},u.people.toString=function(){{return u.toString(1)+".people (stub)"}},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag identify alias people.set people.set_once set_config".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])}},e.__SV=1)}}(document,window.posthog||[]);
-posthog.init("{POSTHOG_KEY}", {{api_host: "https://us.i.posthog.com", cookieless_mode: "always", capture_pageview: true, capture_pageleave: true, enable_heatmaps: true, autocapture: true}});
+posthog.init("{POSTHOG_KEY}", {{api_host: "https://us.i.posthog.com", cookieless_mode: "always", capture_pageview: true, capture_pageleave: true, enable_heatmaps: {track}, autocapture: {track}{", disable_session_recording: true" if private else ""}}});
 var tz = ""; try {{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }} catch (e) {{}}
 posthog.register({{site: "gentleskin.app", tz: tz, browser_lang: navigator.language || ""}});
 document.addEventListener("click", function (e) {{
@@ -172,7 +179,7 @@ document.addEventListener("click", function (e) {{
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="{up or './'}"><img src="{up}img/icon.png" alt="">Gentleskin</a>
-  <nav><a href="{up}{c['next_path']}">{c['next']}</a><a href="{up}{c['guides_path']}">{c['guides']}</a><a href="{store('web_nav')}">{c['get']}</a></nav>
+  <nav>{test}<a href="{up}{c['guides_path']}">{c['guides']}</a><a class="get" href="{store('web_nav')}">{c['get']}</a></nav>
 </div></header>
 {body}
 <footer><div class="wrap">
@@ -202,7 +209,7 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         page = shell(meta["title"], meta["description"], path, body, path.count("/"), kind,
                      meta.get("image", "img/header.jpg"), meta.get("ct"),
-                     meta.get("lang", "en"), meta.get("alt"), meta.get("answer"))
+                     meta.get("lang", "en"), meta.get("alt"), meta.get("answer"), "private" in meta)
         open(os.path.join(out_dir, "index.html"), "w").write(page)
         pages.append((path, meta))
         print("wrote", path or "/")
@@ -213,7 +220,7 @@ def main():
         open(os.path.join(out_dir, "index.html"), "w").write(go_page(name, ct))
         print("wrote", f"go/{name}/")
 
-    urls = "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p, _ in pages)
+    urls = "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{m.get("updated", UPDATED)}</lastmod></url>\n" for p, m in pages)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /ig/\n\nSitemap: {SITE}/sitemap.xml\n")
@@ -225,7 +232,9 @@ def main():
              "ride out urges, and make a PDF report for a therapist.", "",
              f"- App Store: https://apps.apple.com/app/id{APP_ID}",
              "- Price: 7-day free trial, then $39.99/year or $7.99/month (US; varies by region)", "",
-             "## Guides", ""]
+             "## Free tools", ""]
+    lines += [f"- [{m['title']}]({SITE}/{p}): {m['description']}" for p, m in pages if p in ("urge-timer/", "skin-picking-test/")]
+    lines += ["", "## Guides", ""]
     lines += [f"- [{m['title']}]({SITE}/{p}): {m['description']}" for p, m in pages if p.startswith("guides/") and p != "guides/"]
     lines += ["", "## Guías en español", ""]
     lines += [f"- [{m['title']}]({SITE}/{p}): {m['description']}" for p, m in pages if p.startswith("es/guias/") and p != "es/guias/"]
