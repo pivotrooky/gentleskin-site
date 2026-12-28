@@ -1,12 +1,15 @@
 // The skin picking test: ten questions, then the person's own loop, drawn, and where to interrupt it.
-// Answers live in this closure only. They are never stored, sent, or put in the address, and the page
-// loads PostHog with autocapture and heatmaps off (`private: yes` in the content header).
+// Answers go to PostHog, with no name, email or cookies, only while window.gsKeep is true. The page's
+// head sets it (`test: yes` in the content header): true, or null in Europe until someone says yes.
+// Without it only web_test_start and web_test_done go out, and neither holds an answer.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   if (!$("pt") || !window.GSStar) return;
   var UP = $("pt-form").getAttribute("data-up") || "";
   var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  function track(n) { if (window.posthog && posthog.capture) posthog.capture(n); }
+  function track(n, p) { if (window.posthog && posthog.capture) posthog.capture(n, p || {}); }
+  function keeping() { return window.gsKeep === true; }
+  function step(n, p) { if (keeping()) track("web_test_" + n, p); }
 
   // ---------- The questions ----------
   // o: [id, label, colour?]. max: how many can be chosen. alone: ids that clear the others.
@@ -47,6 +50,44 @@
   Q.forEach(function () { dots.appendChild(document.createElement("i")); });
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
+  // ---------- What is kept ----------
+  var sent = {}, shown = {}, begun = false;
+  function begin() {
+    if (begun) return;
+    begun = true; track("web_test_start", { answers_kept: keeping() }); reached();
+  }
+  function reached() { if (begun && !shown[at]) { shown[at] = true; step("question", { question: Q[at].id, number: at + 1 }); } }
+  function tell(k) { // one question's answer, once, and again if it changes
+    var q = Q[k], v = A[q.id], s = v.join();
+    if (!keeping() || s === (sent[q.id] || "")) return;
+    sent[q.id] = s; step("answer", { question: q.id, number: k + 1, answers: v.slice() });
+  }
+  function everything() {
+    var p = { answers_kept: keeping() };
+    if (keeping()) Q.forEach(function (q) { p["a_" + q.id] = A[q.id].slice(); });
+    return p;
+  }
+  function keep(yes) {
+    window.gsKeep = yes;
+    if (window.posthog && posthog.set_config) posthog.set_config({ autocapture: yes, enable_heatmaps: yes });
+    if (yes) { step("keep", { choice: "yes" }); Q.forEach(function (q, k) { tell(k); }); }
+    line(true);
+  }
+  function line(chosen) {
+    var p = $("pt-keep"), b;
+    function button(t, yes) { b = el("button", "ph-no-capture", t); b.type = "button"; b.onclick = function () { keep(yes); }; return b; }
+    p.innerHTML = "";
+    if (window.gsKeep === null) {
+      p.appendChild(el("span", "", "Can we keep your answers, to see how people pick and make Gentleskin better? No name, email or cookies."));
+      var two = el("span", "pt-two"); two.appendChild(button("Yes, keep them", true)); two.appendChild(button("No, don\u2019t", false)); p.appendChild(two);
+    } else if (keeping()) {
+      p.appendChild(el("span", "", "We keep your answers to see how people pick and make Gentleskin better. No name, email or cookies. "));
+      p.appendChild(button("Don\u2019t keep my answers", false));
+    } else p.appendChild(el("span", "", Object.keys(sent).length ? "Okay. We won\u2019t keep any more of your answers." : "Okay. We won\u2019t keep your answers."));
+    if (chosen) { p.tabIndex = -1; p.focus({ preventScroll: true }); }
+  }
+  addEventListener("pagehide", function () { if (begun && !$("pt").hidden) tell(at); });
+
   function ask(focus) {
     var q = Q[at], box = $("pt-q"), single = !q.max;
     var set = el("fieldset"), leg = el("legend", "", q.q), opts = el("div", "pt-opts" + (q.list ? " list" : ""));
@@ -69,7 +110,7 @@
     Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k <= at ? "on" : ""; });
     $("pt-lede").hidden = at > 0;   // past the first question the room is for the answers
     $("pt-back").style.visibility = at ? "visible" : "hidden";
-    nextLabel(); star.mood(q.mood);
+    nextLabel(); star.mood(q.mood); reached();
     if (focus) {
       leg.focus({ preventScroll: true });
       var y = $("pt-form").getBoundingClientRect().top;
@@ -81,7 +122,7 @@
     b.textContent = end ? "See my pattern" : some ? "Next" : "Skip"; b.classList.toggle("skip", !some && !end);
   }
   function pick(q, input) {
-    if (!at && !pick.started) { pick.started = true; track("web_test_start"); }
+    begin();
     var v = input.value, list = A[q.id];
     if (!q.max) list = [v];
     else if (!input.checked) list = list.filter(function (x) { return x !== v; });
@@ -94,9 +135,13 @@
     Array.prototype.forEach.call($("pt-q").querySelectorAll("input"), function (i) { i.checked = list.indexOf(i.value) >= 0; });
     nextLabel();
   }
-  function next() { clearTimeout(busy); if (at < Q.length - 1) { at++; ask(true); } else result(); }
+  function next() {
+    clearTimeout(busy); begin(); tell(at);
+    if (!A[Q[at].id].length) step("skip", { question: Q[at].id, number: at + 1 });
+    if (at < Q.length - 1) { at++; ask(true); } else result();
+  }
   $("pt-form").addEventListener("submit", function (ev) { ev.preventDefault(); next(); });
-  $("pt-back").onclick = function () { clearTimeout(busy); if (at) { at--; ask(true); } };
+  $("pt-back").onclick = function () { clearTimeout(busy); if (at) { tell(at); step("back", { question: Q[at].id, number: at + 1 }); at--; ask(true); } };
 
   // ---------- The star over the card: its face follows the question ----------
   var star = (function () {
@@ -291,7 +336,7 @@
   }
 
   function result() {
-    clearTimeout(busy); track("web_test_done");
+    clearTimeout(busy); track("web_test_done", everything());
     $("pt").hidden = true; $("pr").hidden = false;
     $("pr-line").textContent = headline(); $("pr-name").hidden = !A.body.length; care(); $("pr-when").hidden = !$("pr-care").hidden;
     $("pr-tips").innerHTML = tips().map(function (t) { return "<li><small>" + t.p + "</small><strong>" + t.t + "</strong><p>" + t.x + "</p></li>"; }).join("");
@@ -300,12 +345,18 @@
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("400 44px Castoro"), document.fonts.load("600 32px 'Albert Sans'"), document.fonts.load("400 32px 'Albert Sans'")]).then(function () { picture(c); }).catch(function () {});
     scrollTo({ top: 0, behavior: "auto" }); $("pr-line").focus({ preventScroll: true });
   }
+  $("pr").addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href]");
+    if (a) step("link", { to: a.host === location.host ? a.pathname : a.host, label: a.textContent.trim() });
+  });
   $("pr-again").onclick = function () {
-    Q.forEach(function (q) { A[q.id] = []; }); at = 0;
+    step("restart");
+    Q.forEach(function (q) { A[q.id] = []; }); at = 0; sent = {}; shown = {}; begun = false; line();
     $("pr").hidden = true; $("pt").hidden = false; $("pr-tips").innerHTML = $("pr-care").innerHTML = $("pr-line").textContent = "";
     ask(false); star.run(); scrollTo({ top: 0, behavior: "auto" });
   };
   $("pr-save").onclick = function () {
+    step("picture");
     $("pr-pic").toBlob(function (blob) {
       if (!blob) return;
       var name = "my-picking-pattern.png", touch = matchMedia("(pointer: coarse)").matches, file = null;
@@ -317,5 +368,5 @@
     }, "image/png");
   };
 
-  ask(false); star.run();
+  line(); ask(false); star.run();
 })();
