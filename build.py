@@ -244,7 +244,7 @@ def main():
              "and other body-focused repetitive behaviors (BFRBs). Log a pick in two taps, see patterns, "
              "ride out urges, and make a PDF report for a therapist.", "",
              f"- App Store: https://apps.apple.com/app/id{APP_ID}",
-             "- Price: 7-day free trial, then $39.99/year or $7.99/month (US; varies by region)", "",
+             "- Price: 7-day free trial, then $39.99/year or $5.99/month (US; varies by region)", "",
              "## Free tools", ""]
     lines += [f"- [{m['title']}]({SITE}/{p}): {m['description']}" for p, m in pages if p in ("urge-timer/", "skin-picking-test/")]
     lines += ["", "## Guides", ""]
